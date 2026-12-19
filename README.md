@@ -10,7 +10,7 @@ the terms of the GNU/GPL licence v3
 # Overview
 ----------
 
-This repository contains a MATLAB script to compute the analytical solution of the Linearized Poisson-Boltzmann equation:
+This repository contains a MATLAB script to compute the analytical solution of the Linearized Poisson-Boltzmann equation (LPBE):
 
 $$
 -\mathrm{div} \left( \varepsilon_0 \varepsilon_r(\mathbf r) \nabla \varphi \right) + \kappa(\mathbf r)^2 \varphi = \rho^f
@@ -18,13 +18,15 @@ $$
 
 for solutes modeled as $N_s$ non-overlapping dielectric spheres $\Omega_{m,i}$ ($i=1,\ldots,N_s$) with the same relative dielectric constant $\varepsilon_{r,m}$. Each sphere, centered at $\mathbf r_i\in\mathbb R^3$, has a radius $R_i$ and contains a fixed centrally-located point charge $q_i$.  The goal is to determine the total self-consistent potential  $\phi(\mathbf r)$  at a given point $\mathbf r\in\mathbb R^3$ in the form described in [1,2,3].
 
+The subfolder **`script / energy+force_ver1`** contains the scripts implementing some analytical results from [5,6] for calculating the energy and forces in a system of $N$ interacting, non-overlapping spherical dielectric particles (each particle $\Omega_i$ is centered at $\mathbf x_i\in\mathbb R^3$ and characterized by its dielectric constant $\varepsilon_i$ and radius $a_i$). The particles are immersed in an unbounded surrounding medium (an electrolyte solution) characterized by a dielectric constant $\varepsilon_\text{sol}$ and a Debye screening length $\kappa^{-1}>0$. The potential inside $\Omega_i$ satisfies the Poisson equation, $\Delta\varphi(\mathbf r)= - \rho_i^f(\mathbf r)/(\varepsilon_i \varepsilon_0)$, whereas in the solvent domain it satisfies the LPBE, $\Delta\varphi(\mathbf r) - \kappa^2 \varphi(\mathbf r) = 0$; at the boundaries of the dielectric media, the potential is subject to the standard transmission-type boundary conditions.
+
 # Description of the scripts
 ---------------------------
 
 - **`analytical_pb.m`** :   Main script (wrapper) [for [3]].
 - **`multi_spheres_cg5.m`** :   Computes the expansion coefficients of the potentials, used for further calculations, and the total energy [OLD].
 - **`calc_energy_components0.m`** :   Performs energy partitioning as described in [4].
-- **`calculate_potentials1.m`** :   Computes the potential at specified points.
+- **`calculate_potentials1.m`** :   Computes the potential at specified points [OLD].
 - **`array_cg15.mat`** :   Pre-computed Clebsch-Gordan coefficients for calculations with n_max<=15 [OLD].
 - **`array_cgX_cr.mat`** :   Pre-computed Clebsch-Gordan-based coefficients for calculations with n_max<=X (used in [5,6]).
 - **`multi_spheres_cg5_multiple_charges0_sc_all_symm_cr1_L.m`** :   Computes the expansion coefficients of the potentials (which can be used for further calculations) and the total and $\mathcal E^{(0)}$ energies as described in [5].
