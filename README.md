@@ -18,23 +18,31 @@ $$
 
 for solutes modeled as $N_s$ non-overlapping dielectric spheres $\Omega_{m,i}$ ($i=1,\ldots,N_s$) with the same relative dielectric constant $\varepsilon_{r,m}$. Each sphere, centered at $\mathbf r_i\in\mathbb R^3$, has a radius $R_i$ and contains a fixed centrally-located point charge $q_i$.  The goal is to determine the total self-consistent potential  $\phi(\mathbf r)$  at a given point $\mathbf r\in\mathbb R^3$ in the form described in [1,2,3].
 
-# Description of the script
+# Description of the scripts
 ---------------------------
 
-- **`analytical_pb.m`** :   Main script (wrapper).
-- **`multi_spheres_cg5.m`** :   Computes the expansion coefficients of the potentials, used for further calculations, and the total energy.
+- **`analytical_pb.m`** :   Main script (wrapper) [for [3]].
+- **`multi_spheres_cg5.m`** :   Computes the expansion coefficients of the potentials, used for further calculations, and the total energy [OLD].
 - **`calc_energy_components0.m`** :   Performs energy partitioning as described in [4].
 - **`calculate_potentials1.m`** :   Computes the potential at specified points.
-- **`array_cg15.mat`** :   Pre-computed Clebsch-Gordan coefficients for calculations with n_max<=15
+- **`array_cg15.mat`** :   Pre-computed Clebsch-Gordan coefficients for calculations with n_max<=15 [OLD].
+- **`array_cgX_cr.mat`** :   Pre-computed Clebsch-Gordan-based coefficients for calculations with n_max<=X (used in [5,6]).
+- **`multi_spheres_cg5_multiple_charges0_sc_all_symm_cr1_L.m`** :   Computes the expansion coefficients of the potentials (which can be used for further calculations) and the total and $\mathcal E^{(0)}$ energies as described in [5].
+- **`calculate_forces_via_L_0_scL_.m`** :   Computes the forces acting on particles (using the formulation based on the internal potential coefficients) as described in [6].
 
 # Bibliography
 --------------
 
-[1] Siryk, S. V., Bendandi, A., Diaspro, A., & Rocchia, W. (2021). Charged dielectric spheres interacting in electrolytic solution: A linearized Poisson–Boltzmann equation model. The Journal of Chemical Physics, 155(11).
+[1] Siryk, S. V., Bendandi, A., Diaspro, A., & Rocchia, W. (2021). Charged dielectric spheres interacting in electrolytic solution: A linearized Poisson–Boltzmann equation model. The Journal of Chemical Physics, 155 (11), 114114.
 
-[2] Siryk, S. V., & Rocchia, W. (2022). Arbitrary-Shape Dielectric Particles Interacting in the Linearized Poisson–Boltzmann Framework: An Analytical Treatment. The Journal of Physical Chemistry B, 126(49), 10400-10426.
+[2] Siryk, S. V., & Rocchia, W. (2022). Arbitrary-Shape Dielectric Particles Interacting in the Linearized Poisson–Boltzmann Framework: An Analytical Treatment. The Journal of Physical Chemistry B, 126 (49), 10400-10426.
 
-[3] Di Florio, V., Ansalone, P., Siryk, S. V., Decherchi, S., De Falco, C., & Rocchia, W. (2025). NextGenPB: An analytically-enabled super resolution tool for solving the Poisson-Boltzmann Equation featuring local (de) refinement. Computer Physics Communications, 109816.
+[3] Di Florio, V., Ansalone, P., Siryk, S. V., Decherchi, S., De Falco, C., & Rocchia, W. (2025). NextGenPB: An analytically-enabled super resolution tool for solving the Poisson-Boltzmann Equation featuring local (de) refinement. Computer Physics Communications, 317, 109816.
 
-[4] Rocchia, W., Alexov, E., & Honig, B. (2001). Extending the applicability of the nonlinear Poisson− Boltzmann equation: multiple dielectric constants and multivalent ions. The Journal of Physical Chemistry B, 105(28), 6507-6514.
+[4] Rocchia, W., Alexov, E., & Honig, B. (2001). Extending the applicability of the nonlinear Poisson−Boltzmann equation: multiple dielectric constants and multivalent ions. The Journal of Physical Chemistry B, 105(28), 6507-6514.
 
+[5] Siryk, S. V., & Rocchia, W. (2025). Many interacting particles in solution. I. Screening-ranged expansions of electrostatic potential and energy. arXiv:2512.08407
+
+[6] Siryk, S. V., & Rocchia, W. (2025). Many interacting particles in solution. II. Screening-ranged expansion of electrostatic forces. arXiv:2512.08682
+
+[7] Siryk, S. V., & Rocchia, W. (2025). Many interacting particles in solution. III. Spectral analysis of the associated Neumann--Poincare-type operators. arXiv:2512.08684
