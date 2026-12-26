@@ -4,8 +4,7 @@ Copyright (C) 2024-2025 Sergii V. Siryk
 
 Copyright (C) 2024-2025 Vincenzo Di Florio
 
-This software is distributed under the terms
-the terms of the GNU/GPL licence v3
+This software is distributed under the terms of the GNU/GPL licence v3
 
 # Overview
 ----------
@@ -28,7 +27,7 @@ The subfolder **`script / energy+force_ver1`** contains the scripts implementing
 - **`calc_energy_components0.m`** :   Performs energy partitioning as described in [4].
 - **`calculate_potentials1.m`** :   Computes the potential at specified points [OLD].
 - **`array_cg15.mat`** :   Pre-computed Clebsch-Gordan coefficients for calculations with n_max<=15 [OLD].
-- **`array_cgX_cr.mat`** :   Pre-computed Clebsch-Gordan-based coefficients for calculations with n_max<=X (used in [5,6]).
+- **`array_cgX_cr.mat`** :   Pre-computed Clebsch-Gordan-based coefficients for calculations with n_max <= X (used in [5,6]); files for higher values of X are available at https://doi.org/10.5281/zenodo.25660350
 - **`multi_spheres_cg5_multiple_charges0_sc_all_symm_cr1_L.m`** :   Computes the expansion coefficients of the potentials (which can be used for further calculations) and the total and $\mathcal E^{(0)}$ energies as described in [5].
 - **`calculate_forces_via_L_0_scL_.m`** :   Computes the forces acting on particles (using the formulation based on the internal potential coefficients) as described in [6].
 
